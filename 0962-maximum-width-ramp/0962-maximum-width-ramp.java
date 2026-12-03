@@ -2,16 +2,16 @@ class Solution {
     public int maxWidthRamp(int[] nums) {
         int n = nums.length;
         int ramp = 0;
-        int[] max = new int[n];
-        max[n - 1] = nums[n - 1];
+        int[] maxRight = new int[n];
+        maxRight[n - 1] = nums[n - 1];
         for (int i = n - 2; i >= 0; i--) {
-            max[i] = Math.max(max[i + 1], nums[i]);
+            maxRight[i] = Math.max(maxRight[i + 1], nums[i]);
         }
 
-        int i = 0;
-        int j = 0;
-        while (i < n && j < n) {
-            if (nums[i] <= max[j]) {
+        int i = 0; // for nums array
+        int j = 0; // for maxRight array
+        while (j < n) {
+            if (nums[i] <= maxRight[j]) {
                 ramp = Math.max(ramp, j - i);
                 j++;
             } else {
