@@ -1,16 +1,8 @@
 class Solution {
     public int maxWidthRamp(int[] nums) {
         int n = nums.length;
-        int[] min = new int[n];
+        int ramp = 0;
         int[] max = new int[n];
-
-        // store min values
-        min[0] = nums[0];
-        for (int i = 1; i < n; i++) {
-            min[i] = Math.min(min[i - 1], nums[i]);
-        }
-
-        // store max values
         max[n - 1] = nums[n - 1];
         for (int i = n - 2; i >= 0; i--) {
             max[i] = Math.max(max[i + 1], nums[i]);
@@ -18,18 +10,21 @@ class Solution {
 
         int i = 0;
         int j = 0;
-        int ans = 0;
         while (i < n && j < n) {
-            if (min[i] <= max[j]) {
-                ans = Math.max(ans, (j - i));
+            if (nums[i] <= max[j]) {
+                ramp = Math.max(ramp, j - i);
                 j++;
             } else {
                 i++;
             }
         }
-        return ans;
+
+        return ramp;
     }
 }
+
+// Time : O(n)
+// Space : O(n)
 
 // Synced seamlessly with LeetHub Pro
 // Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
