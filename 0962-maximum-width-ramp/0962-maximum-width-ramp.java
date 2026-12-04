@@ -1,11 +1,10 @@
 class Solution {
     public int maxWidthRamp(int[] nums) {
         int n = nums.length;
+        // storing only index of elements
         Stack<Integer> monotonicStack = new Stack<>(); // decreasing order stack 
-        monotonicStack.push(0); // storing only index of elements
-        for (int i = 1; i < n; i++) {
-            Integer top = monotonicStack.peek();
-            if (nums[top] > nums[i]) {
+        for (int i = 0; i < n; i++) {
+            if (monotonicStack.isEmpty() || nums[monotonicStack.peek()] > nums[i]) {
                 monotonicStack.push(i);
             }
         }
@@ -23,6 +22,9 @@ class Solution {
         }
         return ramp;
     }
+
+    // Time : O(n)
+    // Space : O(n)
 }
 
 // Synced seamlessly with LeetHub Pro
