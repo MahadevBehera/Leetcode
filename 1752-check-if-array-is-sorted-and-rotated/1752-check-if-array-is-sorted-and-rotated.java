@@ -1,24 +1,13 @@
 class Solution {
     public boolean check(int[] nums) {
         int n = nums.length;
-        int[] sorted = nums.clone();
-        Arrays.sort(sorted);
-
-        for (int rotate = 0; rotate < n; rotate++) {
-            // check the array is sorted or not
-            boolean isSorted = true;
-            for (int i = 0; i < n; i++) {
-                if (sorted[i] != nums[(i + rotate) % n]) {
-                    isSorted = false;
-                    break;
-                }
-            }
-
-            if (isSorted) {
-                return true;
+        int peak = 0;
+        for (int i = 0; i < n; i++) {
+            if (nums[i] > nums[(i + 1) % n]) {
+                peak++;
             }
         }
-        return false;
+        return peak <= 1;
     }
 }
 
