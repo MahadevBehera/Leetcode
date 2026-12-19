@@ -8,12 +8,17 @@ class Solution {
             arr[c - 'a']++;
         }
 
-        char[] arr1 = new char[26];
         for (char c : t.toCharArray()) {
-            arr1[c - 'a']++;
+            arr[c - 'a']--;
         }
 
-        return new String(arr).equals(new String(arr1));
+        for(char c : arr) {
+            if(c != 0) {
+                return false;
+            }
+        }
+
+        return true;
     }
 }
 
