@@ -12,8 +12,8 @@ class Solution {
             arr[c - 'a']--;
         }
 
-        for(int c : arr) {
-            if(c != 0) {
+        for (int c : arr) {
+            if (c != 0) {
                 return false;
             }
         }
