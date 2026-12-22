@@ -6,23 +6,12 @@ class Solution {
             arr[c - 'a']++;
         }
 
-        List<Integer> list = new ArrayList<>();
-        for (int freq : arr) {
-            if (freq > 0) {
-                list.add(freq);
-            }
+        Arrays.sort(arr);
+        int result = 0;
+        for (int i = 0; i < (26 - k); i++) {
+            result = result + arr[i];
         }
-        Collections.sort(list);
-        int d = list.size() - k;
-        if (d <= 0)
-            return 0;
-        else {
-            int result = 0;
-            for (int i = 0; i < d; i++) {
-                result = result + list.get(i);
-            }
-            return result;
-        }
+        return result;
     }
 }
 
