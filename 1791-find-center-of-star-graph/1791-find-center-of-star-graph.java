@@ -1,16 +1,13 @@
 class Solution {
     public int findCenter(int[][] edges) {
         int center = 0;
-        for (int i = 1; i < edges.length; i = i + 2) {
-            int[] edg1 = edges[i - 1];
-            int[] edg2 = edges[i];
+        int[] edg1 = edges[0];
+        int[] edg2 = edges[1];
 
-            if (edg1[0] == edg2[0] || edg1[0] == edg2[1]) {
-                center = edg1[0];
-            } else if (edg1[1] == edg2[0] || edg1[1] == edg2[1]) {
-                center = edg1[1];
-            }
-            return center;
+        if (edg1[0] == edg2[0] || edg1[0] == edg2[1]) {
+            center = edg1[0];
+        } else if (edg1[1] == edg2[0] || edg1[1] == edg2[1]) {
+            center = edg1[1];
         }
         return center;
     }
